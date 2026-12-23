@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>《一道亻门》角色契合度心测</title>
+  <style>
+    :root {
+      --bg: #f8f8f7;
+      --surface: #ffffff;
+      --surface-subtle: #f1f1ef;
+      --border: #d9d9d5;
+      --border-strong: #c2c3be;
+      --text: #1c2024;
+      --text-secondary: #60646c;
+      --text-muted: #8b8d98;
+      --accent: #3e63dd;
+      --accent-hover: #3358d4;
+      --accent-soft: #edf2fe;
+      --accent-border: #aec0f5;
+      --warn-bg: #fff7ed;
+      --warn-text: #ad5700;
+      --warn-border: #f3c697;
+      --radius-card: 16px;
+      --radius-item: 10px;
+      --radius-badge: 6px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .brand {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .step-counter {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 250ms var(--ease);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px 20px;
+      box-shadow: 0 1px 2px rgba(28, 32, 36, 0.03);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: var(--radius-badge);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      padding: 4px 10px;
+      border-radius: var(--radius-badge);
+    }
+
+    .tips-box {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-item);
+      padding: 12px 14px;
+      margin-bottom: 22px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .q-stem {
+      margin: 0 0 18px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .q-hint {
+      margin: -10px 0 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-item);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: #fcfcfb;
+    }
+
+    .opt-btn:focus-visible, .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .opt-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .opt-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .opt-key {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: var(--radius-badge);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: background-color 200ms var(--ease), color 200ms var(--ease);
+    }
+
+    .opt-btn.selected .opt-key {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .opt-text {
+      flex: 1;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 0.5px solid var(--border);
+    }
+
+    .btn {
+      appearance: none;
+      border: 0.5px solid transparent;
+      border-radius: var(--radius-item);
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 200ms var(--ease), border-color 200ms var(--ease), opacity 200ms var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 16px;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    /* Result styles */
+    .hero-result {
+      padding: 20px;
+      border-radius: var(--radius-item);
+      background: var(--accent-soft);
+      border: 0.5px solid var(--accent-border);
+      margin-bottom: 20px;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .hero-role {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hero-score-wrap {
+      text-align: right;
+    }
+
+    .hero-pct {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-raw {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--accent);
+      background: #ffffff;
+      border: 0.5px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: var(--radius-badge);
+    }
+
+    .hero-brief {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .notice {
+      padding: 11px 13px;
+      border-radius: var(--radius-item);
+      background: var(--warn-bg);
+      border: 0.5px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .rank-item {
+      padding: 12px 14px;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-item);
+      background: var(--surface);
+    }
+
+    .rank-item.is-veto {
+      background: var(--surface-subtle);
+      opacity: 0.72;
+    }
+
+    .rank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rank-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      width: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .status-chip {
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: var(--radius-badge);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .status-chip.veto {
+      background: #e9e9e6;
+      color: var(--text-secondary);
+    }
+
+    .rank-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .rank-subval {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #9eb1ef;
+      transition: width 250ms var(--ease);
+    }
+
+    .rank-item.is-top .bar-fill {
+      background: var(--accent);
+    }
+
+    .rank-item.is-veto .bar-fill {
+      background: #c8c9c4;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      text-align: center;
+      font-size: 12px;
+      color: var(--accent);
+      min-height: 18px;
+      margin-top: 2px;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 640px) {
+      body { padding: 36px 20px 56px; }
+      .card { padding: 30px 28px; }
+      .result-actions { flex-direction: row; }
+      .result-actions .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar" id="topbar" style="display:none;">
+      <span class="brand">《一道亻门》角色心测</span>
+      <span class="step-counter" id="stepCounter">01 / 20</span>
+    </header>
+    <div class="progress-track" id="progressTrack" style="display:none;">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Intro View -->
+    <section class="card view active" id="viewIntro" aria-label="测试说明">
+      <span class="eyebrow">角色契合度测试</span>
+      <h1>《一道亻门》</h1>
+      <p class="subtitle">凭日常第一直觉完成 20 道生活场景与偏好题，生成六位角色的加权百分比匹配结果。</p>
+      <div class="meta-row">
+        <span class="pill">6 人现代生活流</span>
+        <span class="pill">全席不分男女</span>
+        <span class="pill">共 20 题 / 约 3 分钟</span>
+      </div>
+      <div class="tips-box">
+        填写说明：全程无剧透，题目没有标准答案，也无需揣测角色倾向。按你平时最自然的反应作答，最后可直接复制匹配百分比发给主持人排本。
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="btnStart">开始测试</button>
+    </section>
+
+    <!-- Quiz View -->
+    <section class="card view" id="viewQuiz" aria-label="答题区">
+      <span class="eyebrow" id="qTypeBadge">单选题</span>
+      <h2 class="q-stem" id="qStem"></h2>
+      <p class="q-hint" id="qHint" style="display:none;"></p>
+      <div class="options" id="optionsBox"></div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" id="btnPrev">上一题</button>
+        <button type="button" class="btn btn-primary" id="btnNext">下一题</button>
+      </div>
+    </section>
+
+    <!-- Result View -->
+    <section class="card view" id="viewResult" aria-label="匹配结果">
+      <span class="eyebrow">契合度报告</span>
+      <div id="heroWrap"></div>
+      <div id="noticeWrap"></div>
+      <h2 class="section-title">全六席契合度排行</h2>
+      <div class="rank-list" id="rankList"></div>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="btnCopy">复制结果发给主持人</button>
+        <button type="button" class="btn btn-ghost" id="btnRestart">重新测试</button>
+      </div>
+      <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <p class="footer-note">仅作分本参考，最终选角可结合现场交流微调</p>
+  </main>
+
+  <script>
+    const QUIZ_DATA = {"roles": ["白也", "迟默", "祝留影", "庄扬名", "许纫秋", "何自持"], "profiles": {"白也": {"tags": ["热场担当", "重情义", "外热内柔"], "brief": "习惯站在人前照顾气氛，怕身边人冷场或落单；热闹外壳下面藏着很细腻的柔软，适合愿意在前半场多接话、带动氛围的玩家。"}, "迟默": {"tags": ["沉默兜底", "行动派", "踏实细腻"], "brief": "不爱把关心挂在嘴边，却总习惯把实事默默揽在自己身上；节奏沉稳、重情慢热，对安静细腻型玩家非常友好。"}, "祝留影": {"tags": ["温和风趣", "分寸感", "慢热克制"], "brief": "相处起来让人如沐春风，很会用轻松的方式替大家解围，面对真心时却总习惯多留半步余地；适合能接话也喜欢细腻拉扯感的玩家。"}, "庄扬名": {"tags": ["内敛清高", "重默契", "敏感克制"], "brief": "安静有主见，不太习惯主动开口索取认可，却格外珍视不用明说就能彼此懂的瞬间；适合喜欢慢热沉浸与细腻共鸣的玩家。"}, "许纫秋": {"tags": ["热心实干", "烟火气", "温柔体贴"], "brief": "手快心细、重人情，习惯先把身边人照顾妥帖，轮到自己时却总显得客气克制；自然随和，接话和倾听都很舒服。"}, "何自持": {"tags": ["周全理性", "怕添麻烦", "沉稳体贴"], "brief": "细致守信，总习惯先替别人考虑妥当，把所有难处自己消化干净；外静内深，很适合偏沉稳慢热、容易共情克制情感的玩家。"}}, "questions": [{"id": "Q1", "type": "single", "weight": 0, "stem": "忙完一周的周五傍晚，你走出地铁站正好赶上一阵不大的雨。你当下最容易起哪种念头？", "options": [{"key": "A", "text": "撑伞慢慢走回住处，顺路买点热乎吃的带回家。"}, {"key": "B", "text": "干脆不急着打车，找家亮着暖灯的小店坐一会儿等雨停。"}, {"key": "C", "text": "站在屋檐下发两分钟呆，顺手给熟人发条“下班遇雨”的闲话。"}, {"key": "D", "text": "看看雨势不大，加快脚步早点回家洗个热水澡。"}]}, {"id": "Q2", "type": "single", "weight": 2, "stem": "几个不算太熟的朋友一起吃饭，桌上突然冷场了七八秒，大家都在低头看手机或喝茶。你通常会？", "options": [{"key": "A", "text": "先留意旁边有没有人显得局促，顺势和身旁一两个人小声聊两句。", "s": {"祝留影": 3, "许纫秋": 3, "白也": 1}}, {"key": "B", "text": "觉得安静一会儿也没什么不好，等自然有人开口，真轮到自己再接。", "s": {"庄扬名": 3, "何自持": 3, "迟默": 1}}, {"key": "C", "text": "看当天精神状态，心情松弛就搭两句，累了就安静吃饭。", "s": {"白也": 1, "迟默": 1, "祝留影": 1, "庄扬名": 1, "许纫秋": 1, "何自持": 1}}, {"key": "D", "text": "顺手找个谁都能接得上的轻松话题，或者帮大家夹菜倒水把气氛接回来。", "s": {"白也": 3, "祝留影": 1}}, {"key": "E", "text": "不急着说话，趁这时候把桌上的空杯添上，或者把热菜转到大家顺手的位置。", "s": {"迟默": 3, "许纫秋": 1, "何自持": 1}}]}, {"id": "Q3", "type": "single", "weight": 3, "stem": "假如有一座“声音博物馆”，离开前只能挑一种日常声响装进盒子里带走，下面哪一种最让你舍不得放下？", "options": [{"key": "A", "text": "深夜厨房里小火慢炖、锅里轻轻冒着热气的平稳声响。", "s": {"迟默": 3, "许纫秋": 1, "何自持": 1}}, {"key": "B", "text": "清晨拉开窗帘时，整座城市刚按点运转起来、干净利落的晨风声。", "s": {"何自持": 3, "庄扬名": 1}}, {"key": "C", "text": "午后空房间里微风吹动窗帘、阳光慢慢移过桌面的静谧。", "s": {"庄扬名": 3, "祝留影": 3}}, {"key": "D", "text": "傍晚老街巷里此起彼伏的熟人招呼声和飘过来的饭菜香气。", "s": {"白也": 3, "许纫秋": 3}}, {"key": "E", "text": "哪种听着都挺安神，要看当下更想热闹还是更想清静。", "s": {"白也": 1, "迟默": 1, "祝留影": 1, "庄扬名": 1, "许纫秋": 1, "何自持": 1}}]}, {"id": "Q4", "type": "single", "weight": 2, "stem": "你在熟人群里很认真地分享了一件自己最近挺有成就感的小事，过了十几分钟没人接话，话题直接滑向了别处。你当下最真实的反应更接近？", "options": [{"key": "A", "text": "先复盘是不是自己发得太突然、打断了原本的节奏，心里暗想以后少发这类内容。", "s": {"何自持": 3, "庄扬名": 1}}, {"key": "B", "text": "表面顺着新话题调侃两句带过，心里其实有点发空，但绝不会主动再提。", "s": {"祝留影": 3, "许纫秋": 3, "白也": 1}}, {"key": "C", "text": "默默把手机扣在桌上，觉得真正懂的人自然会看懂，懒得解释也拉不下脸追问。", "s": {"庄扬名": 3, "祝留影": 1}}, {"key": "D", "text": "下意识发个轻松的表情包或接一句俏皮话，把刚才的冷场顺手圆回来。", "s": {"白也": 3, "何自持": 1}}, {"key": "E", "text": "觉得大家大概都在忙，本来也就是随手一发，很快就把注意力转到别的事情上。", "s": {"迟默": 3, "许纫秋": 1}}]}, {"id": "Q5", "type": "single", "weight": 2, "stem": "一位平素交情不算特别深的朋友，突然送了你一份明显很花心思、价格也不便宜的小礼物。你的第一反应往往是？", "options": [{"key": "A", "text": "嘴上先开句玩笑化解一下郑重感，比如“这阵仗我可不敢白收”，其实心里记很久。", "s": {"祝留影": 3, "白也": 1}}, {"key": "B", "text": "暖心的同时马上盘算着下次还一份更实在的回去，不然总觉得欠着人家。", "s": {"许纫秋": 3, "何自持": 2, "迟默": 1}}, {"key": "C", "text": "第一念头是觉得太破费、让人费心了，心里有点不安，不好意思平白收下。", "s": {"何自持": 3, "迟默": 2}}, {"key": "D", "text": "不太擅长说热情的客套话，认真道一声谢，之后在别的地方默默记着帮对方一把。", "s": {"庄扬名": 3, "迟默": 3, "许纫秋": 1}}, {"key": "E", "text": "特别高兴，爽快收下并热热闹闹夸一通，顺口约对方找天一起吃顿饭。", "s": {"白也": 3, "祝留影": 1}}]}, {"id": "Q6", "type": "single", "weight": 3, "stem": "晚上十一点，你晚归时拖着的行李箱轮子突然断在离住处还有两公里的路口，手机电量只剩 3%。你最亲近的人此刻正在参加一场很难脱身的重要聚会。你会怎么处理？", "options": [{"key": "A", "text": "照实发条短消息说一声，顺带补句轻松的话“顺便练练臂力”，让对方安心聚完别急。", "s": {"祝留影": 3, "白也": 1}}, {"key": "B", "text": "干脆先不发消息，自己咬牙拎着箱子或想办法拦车回住处，等安顿好再轻描淡写提一句。", "s": {"何自持": 3, "迟默": 3}}, {"key": "C", "text": "嘴上发消息说“没事你先忙”，心里其实隐隐盼着对方能看出不对劲、主动打个电话过来。", "s": {"白也": 3, "庄扬名": 2}}, {"key": "D", "text": "编辑了半句“箱子坏了有点麻烦”，犹豫两秒又全删掉，改发一句“快到了别操心”。", "s": {"许纫秋": 3, "何自持": 2, "迟默": 1}}, {"key": "E", "text": "不会开口叫对方提前离场，但只要对方忙完回来时愿意安静陪自己坐一会儿，委屈就全消了。", "s": {"庄扬名": 3, "祝留影": 1, "许纫秋": 1}}]}, {"id": "Q7", "type": "single", "weight": 1, "stem": "和一群朋友结伴自由行，出发前自然分工时，你通常更容易接手哪一块？", "options": [{"key": "A", "text": "负责订房订餐、提醒大家带齐充电宝和雨具，把琐碎后勤都安顿妥当。", "s": {"迟默": 2, "许纫秋": 2}}, {"key": "B", "text": "不抢着做主，但一路上擅长发现有趣的小店和风景，随时调节气氛、给大伙解闷。", "s": {"祝留影": 2, "庄扬名": 1, "白也": 1}}, {"key": "C", "text": "提前排好交通衔接、开放时间和备选方案，确保一路稳稳当当不白跑。", "s": {"何自持": 2, "庄扬名": 2}}, {"key": "D", "text": "建群拉气氛、组织投票选想去的地方，顺手把不怎么说话的朋友也拉进讨论里。", "s": {"白也": 2, "祝留影": 1}}]}, {"id": "Q8", "type": "single", "weight": 0, "stem": "难得有一整个不被打扰的周末下午，以下哪种消遣最对你的胃口？", "options": [{"key": "A", "text": "找部老电影窝在沙发里慢慢看完。"}, {"key": "B", "text": "去菜场或超市逛一圈，亲手做顿像样的晚饭。"}, {"key": "C", "text": "戴着耳机在熟悉的街区漫无目的地散步。"}, {"key": "D", "text": "约一两位合拍的朋友喝杯咖啡，随便聊点近况。"}]}, {"id": "Q9", "type": "single", "weight": 3, "stem": "你对一个人其实已经动了真心，但迟迟摸不准对方是不是和自己一样。僵持了一阵子之后，你最可能的状态是？", "options": [{"key": "A", "text": "不会直接说出口，但会在日常细节里给出很多只有细心人才能看懂的信号，等对方先察觉。", "s": {"庄扬名": 3, "许纫秋": 1}}, {"key": "B", "text": "实在憋不住悬着的感觉，宁可用带点玩笑或冲动的方式试探一下，哪怕撞墙也比猜着强。", "s": {"白也": 3, "祝留影": 1}}, {"key": "C", "text": "怕自己迈出去那一步反倒给对方添压力，总想着先替对方留足退路，再决定自己要不要往前。", "s": {"何自持": 3, "祝留影": 1}}, {"key": "D", "text": "表面照旧插科打诨、什么都聊，唯独一碰到认真确认关系的岔口就习惯性先退半步。", "s": {"祝留影": 3, "庄扬名": 1, "白也": 1}}, {"key": "E", "text": "嘴上依然淡淡的，行动上却把能照顾的地方全揽下来，好像只要一直对对方好就能留住人。", "s": {"迟默": 3, "许纫秋": 3}}]}, {"id": "Q10", "type": "single", "weight": 2, "stem": "你和一位很看重的人因为一件小事闹了别扭，其实双方都有委屈。隔了两天没人先低头，你通常会？", "options": [{"key": "A", "text": "嘴上拉不下脸直接道歉，但会悄悄替对方把顺手能办的小麻烦先解决掉。", "s": {"许纫秋": 3, "迟默": 2}}, {"key": "B", "text": "越在乎越不知道怎么开头，对话框里的字打完又删，最后干脆僵在原地。", "s": {"庄扬名": 3, "何自持": 2}}, {"key": "C", "text": "忍不了气氛一直僵着，找个由头先发条消息或打个电话，哪怕先递台阶也要把话说开。", "s": {"白也": 3, "祝留影": 1}}, {"key": "D", "text": "先在心里把整件事复盘一遍，宁可自己把责任揽下来，又怕贸然打扰对方，总犹豫该不该主动联系。", "s": {"何自持": 3, "迟默": 3}}, {"key": "E", "text": "找个不那么正式的时机，用半开玩笑的语气顺势带过去，不想把场面弄得太沉重。", "s": {"祝留影": 3, "白也": 1}}]}, {"id": "Q11", "type": "single", "weight": 2, "stem": "你走进一座陌生海边小镇的无人小亭，桌上放着几件旅人留下的物件，只允许你选一件带走留念，哪一件最先吸引你？", "options": [{"key": "A", "text": "一盏灯罩微旧、但开关拨起来格外顺手的小夜灯。", "s": {"何自持": 3, "庄扬名": 1, "许纫秋": 1}}, {"key": "B", "text": "哪一件都不太想带走，觉得路过看一眼留在心里就足够了。", "s": {"白也": 1, "迟默": 1, "祝留影": 1, "庄扬名": 1, "许纫秋": 1, "何自持": 1}}, {"key": "C", "text": "一枚夹在空白书签里的银杏干叶，叶脉被阳光透得很清楚。", "s": {"祝留影": 3, "庄扬名": 3}}, {"key": "D", "text": "一只手感温润、杯壁留着细密手工纹路的素色陶杯。", "s": {"许纫秋": 3, "迟默": 3}}, {"key": "E", "text": "一本贴满不同城市邮戳、写着陌生人涂鸦祝愿的留言册。", "s": {"白也": 3, "迟默": 2, "祝留影": 1}}]}, {"id": "Q12", "type": "single", "weight": 3, "stem": "在一段长久的关系里（友情或爱情），你怎么看待彼此之间“客客气气、分得清清楚楚”这件事？", "options": [{"key": "A", "text": "琐事和界限可以清清楚楚，真正珍贵的是那些不需要明说的默契与懂得。", "s": {"庄扬名": 3, "祝留影": 3}}, {"key": "B", "text": "很怕占别人便宜或给对方添负担，能自己解决的绝不麻烦别人，分寸清楚心里才踏实。", "s": {"何自持": 3, "许纫秋": 2}}, {"key": "C", "text": "心里其实不太喜欢分得太清，总觉得彼此还有互相惦记、互相照应的地方，感情才更紧密。", "s": {"迟默": 3, "白也": 3}}, {"key": "D", "text": "顺其自然就好，偶尔你请我、偶尔我帮你，别变成单方面的压力就行。", "s": {"白也": 1, "迟默": 1, "祝留影": 1, "庄扬名": 1, "许纫秋": 1, "何自持": 1}}, {"key": "E", "text": "对外人可以客气有分寸，但对真正在乎的人，付出时从不计较，只是轮到自己时不好意思开口提要求。", "s": {"许纫秋": 3, "迟默": 1}}]}, {"id": "Q13", "type": "single", "weight": 2, "stem": "你和朋友们期待已久的一次周末露营，临出发前一小时突然下起暴雨不得不取消。你最容易进入哪种状态？", "options": [{"key": "A", "text": "顺口调侃一句“老天爷劝咱们歇着”，笑眯眯顺势改去室内咖啡馆发呆，不太外露失落。", "s": {"祝留影": 3, "庄扬名": 3}}, {"key": "B", "text": "立刻在群里号召大家别扫兴，迅速换个室内聚会方案把气氛重新热起来。", "s": {"白也": 3, "祝留影": 1}}, {"key": "C", "text": "冷静核对退票和改签时间，把能挽回的损失处理干净，劝大家安心各自回家休息。", "s": {"何自持": 3, "庄扬名": 1}}, {"key": "D", "text": "虽然有点遗憾，但顺手把原本准备带去的零食和食材归置好，留着分给大家或在家做顿热饭。", "s": {"迟默": 3, "许纫秋": 3}}]}, {"id": "Q14", "type": "single", "weight": 0, "stem": "如果让你给一家开在安静小巷里的深夜小馆起个店名，下面哪种风格你最顺眼？", "options": [{"key": "A", "text": "带着节气或时令感的两三个字，听起来温和干净。"}, {"key": "B", "text": "简单直白、像街坊随口会叫出来的俗名。"}, {"key": "C", "text": "稍微带点留白和画面感、让人想推门看看的名字。"}, {"key": "D", "text": "用门牌号或者巷子名字直接命名，省事又好记。"}]}, {"id": "Q15", "type": "single", "weight": 1, "stem": "有人非常认真、发自内心地夸你某件事做得特别好，不是客套。你当下的反应通常是？", "options": [{"key": "A", "text": "礼貌道谢，转头心里却在复盘刚才哪一处其实还能做得更周全。", "s": {"何自持": 2, "迟默": 1}}, {"key": "B", "text": "习惯性自嘲一句把气氛弄松一点，不太适应被正经夸着看。", "s": {"祝留影": 2, "白也": 1}}, {"key": "C", "text": "嘴上连说“顺手的事、没什么”，其实回去能偷着高兴半天。", "s": {"许纫秋": 2, "迟默": 2}}, {"key": "D", "text": "表面不动声色甚至有点别扭，但心里会默默把这句话珍藏很久。", "s": {"庄扬名": 2, "何自持": 1, "祝留影": 1}}, {"key": "E", "text": "笑嘻嘻接过来，顺手把身边一起帮忙的人也夸一圈。", "s": {"白也": 2, "祝留影": 1}}]}, {"id": "Q16", "type": "single", "weight": 3, "stem": "如果在一本随笔集的扉页上看到下面几句很短的话，哪一句最容易让你多停两秒？", "options": [{"key": "A", "text": "“习惯了自己打伞走完一整段雨路，久了连被人递伞都要先说一句不用。”", "s": {"何自持": 3, "迟默": 1}}, {"key": "B", "text": "“总是先问别人够不够、合不合心意，轮到问自己时却突然词穷。”", "s": {"许纫秋": 3, "庄扬名": 1}}, {"key": "C", "text": "“每句都挺有味道，但对我来说还得看放在具体故事里够不够动人。”", "s": {"白也": 1, "迟默": 1, "祝留影": 1, "庄扬名": 1, "许纫秋": 1, "何自持": 1}}, {"key": "D", "text": "“明明人声越热闹越安心，可最怕的偏偏是喧闹退去后的那阵安静。”", "s": {"白也": 3, "迟默": 3}}, {"key": "E", "text": "“很多话不是没想过要说，只是每次走到嘴边，又觉得留着不说更安全。”", "s": {"祝留影": 3, "庄扬名": 3}}]}, {"id": "Q17", "type": "single", "weight": 2, "stem": "忙碌了一整周之后，如果可以瞬间切进一个只属于自己的松弛画面，下面哪一幕最能让你真正卸下防备？", "options": [{"key": "A", "text": "有人静静陪在旁边，不追问也不催促，给你留足自己消化情绪的时间和空间。", "s": {"何自持": 3, "庄扬名": 3}}, {"key": "B", "text": "对方很认真地听完你藏了很久的小念头，然后笃定地告诉你“你的想法很好”。", "s": {"许纫秋": 3, "白也": 2, "祝留影": 1}}, {"key": "C", "text": "不用刻意找话题，两个人并排走过一条吹着晚风的安静小路，偶尔说两句闲话。", "s": {"祝留影": 3, "庄扬名": 2}}, {"key": "D", "text": "推开门正好赶上三五好友热热闹闹围坐一桌，一眼看见你就笑着招呼你入座。", "s": {"白也": 3, "迟默": 1}}, {"key": "E", "text": "不用多讲大道理，回到熟悉的地方，桌上有盏暖灯和一杯温度刚好的热茶。", "s": {"迟默": 3, "许纫秋": 1, "何自持": 1}}]}, {"id": "Q18", "type": "single", "weight": 1, "stem": "玩情感本时，你在整桌里的聊天节奏通常更偏向？", "options": [{"key": "A", "text": "偏安静慢热，更享受沉浸看本和细细感受，轮到自己再慢慢表达。", "s": {"庄扬名": 3, "迟默": 3, "何自持": 3, "许纫秋": 2}}, {"key": "B", "text": "乐意主动抛话头、接梗热场，大家聊起来我才玩得尽兴。", "s": {"白也": 3, "祝留影": 3}}, {"key": "C", "text": "属于自然接话型，有感触就多说几句，没轮到自己就认真听别人讲。", "s": {"许纫秋": 3, "白也": 2, "祝留影": 2, "何自持": 1, "迟默": 1, "庄扬名": 1}}]}, {"id": "Q19", "type": "multi", "weight": 2, "stem": "以下哪些情感题材或相处质感最容易吸引你？（多选，最多选 3 项）", "options": [{"key": "A", "text": "慢热克制、藏在日常细节里的长久心意。", "s": {"祝留影": 3, "庄扬名": 2}}, {"key": "B", "text": "温暖真挚的隔辈亲情。", "s": {"许纫秋": 3}}, {"key": "C", "text": "并肩同行、彼此照应的群像友情。", "s": {"白也": 3, "迟默": 2, "祝留影": 1}}, {"key": "D", "text": "职场逆袭或势均力敌的高智商博弈。"}, {"key": "E", "text": "烟火气十足、柴米油盐里的踏实与偏爱。", "s": {"许纫秋": 2, "迟默": 2, "何自持": 1}}, {"key": "F", "text": "含蓄深沉的母亲亲情。", "s": {"何自持": 3}}, {"key": "G", "text": "坚守内心所爱、期待知音与被真正理解的共鸣。", "s": {"庄扬名": 3, "许纫秋": 2, "白也": 1}}, {"key": "H", "text": "细腻平实的成长与自我和解。", "s": {"白也": 1, "迟默": 1, "祝留影": 1, "庄扬名": 1, "许纫秋": 1, "何自持": 1}}, {"key": "I", "text": "外冷内热、默默扛事却不太会表达的温柔。", "s": {"何自持": 2, "迟默": 2, "白也": 1}}, {"key": "J", "text": "跌宕起伏的宿命虐恋或大开大合的爱恨纠葛。"}], "maxPick": 3, "capRaw": 3}, {"id": "Q20", "type": "veto", "weight": 0, "stem": "以下哪些题材或体验是你明确比较抗拒、希望尽量避开的？（可多选；无明显雷点请选最后一项）", "options": [{"key": "A", "text": "不可逆的离别或较沉重的生命告别。", "r": {"v": ["何自持"]}}, {"key": "B", "text": "严厉父亲重刀或高压控制型原生家庭。"}, {"key": "C", "text": "角色性格偏隐忍委屈、不太会替自己争辩或开口。", "r": {"v": ["迟默"], "p": {"许纫秋": -15}}}, {"key": "D", "text": "对隔辈亲情题材有现实忌讳或抗拒。", "r": {"p": {"许纫秋": -25}}}, {"key": "E", "text": "偏慢热含蓄、需要反复试探的情感推进节奏。", "r": {"v": ["祝留影"], "p": {"庄扬名": -15}}}, {"key": "F", "text": "对母亲亲情题材有现实忌讳或抗拒。", "r": {"p": {"何自持": -25}}}, {"key": "G", "text": "手足反目、背叛陷害或狗血多角纠葛。"}, {"key": "H", "text": "群像友情线里带有较强的遗憾或失落感。", "r": {"p": {"白也": -20, "迟默": -15}}}, {"key": "I", "text": "难以接受偏慢热的生活流叙事，更偏好强反转或强戏剧冲突。", "r": {"paceWarn": true}}, {"key": "J", "text": "以上均无明显雷点，只要故事真诚自然都能接受。", "r": {"clearAll": true}}]}]};
+
+    function computeResults(answers) {
+      const roles = QUIZ_DATA.roles;
+      const raw = {};
+      roles.forEach(r => { raw[r] = 0; });
+
+      for (const q of QUIZ_DATA.questions) {
+        if (q.weight === 0) continue;
+        const pick = answers[q.id];
+        if (!pick) continue;
+        if (q.type === "single") {
+          const opt = q.options.find(o => o.key === pick);
+          if (opt && opt.s) {
+            for (const [r, v] of Object.entries(opt.s)) {
+              raw[r] += q.weight * v;
+            }
+          }
+        } else if (q.type === "multi") {
+          const acc = {};
+          roles.forEach(r => { acc[r] = 0; });
+          for (const k of pick) {
+            const opt = q.options.find(o => o.key === k);
+            if (opt && opt.s) {
+              for (const [r, v] of Object.entries(opt.s)) {
+                acc[r] += v;
+              }
+            }
+          }
+          for (const r of roles) {
+            raw[r] += q.weight * Math.min(acc[r], q.capRaw);
+          }
+        }
+      }
+
+      const q20 = QUIZ_DATA.questions[QUIZ_DATA.questions.length - 1];
+      const q20Picks = answers[q20.id] || [];
+      const vetoed = new Set();
+      const penalties = {};
+      roles.forEach(r => { penalties[r] = 0; });
+      let paceWarn = false;
+
+      for (const k of q20Picks) {
+        const opt = q20.options.find(o => o.key === k);
+        if (!opt || !opt.r) continue;
+        if (opt.r.v) opt.r.v.forEach(r => vetoed.add(r));
+        if (opt.r.p) {
+          for (const [r, delta] of Object.entries(opt.r.p)) {
+            penalties[r] += delta;
+          }
+        }
+        if (opt.r.paceWarn) paceWarn = true;
+      }
+
+      const items = roles.map(r => {
+        const isVeto = vetoed.has(r);
+        const pen = penalties[r];
+        const rawScore = raw[r];
+        const adjScore = isVeto ? -1 : Math.max(0, rawScore + pen);
+        const displayPct = isVeto ? 0 : Math.round(40 + 0.58 * adjScore);
+        return {
+          role: r,
+          rawScore,
+          adjScore,
+          displayPct,
+          isVeto,
+          hasPenalty: !isVeto && pen < 0,
+          penalty: pen,
+          profile: QUIZ_DATA.profiles[r]
+        };
+      });
+
+      items.sort((a, b) => {
+        if (a.isVeto !== b.isVeto) return a.isVeto ? 1 : -1;
+        if (b.adjScore !== a.adjScore) return b.adjScore - a.adjScore;
+        return b.rawScore - a.rawScore;
+      });
+
+      const validTotal = items.filter(x => !x.isVeto).reduce((s, x) => s + x.adjScore, 0);
+      items.forEach(x => {
+        x.sharePct = (!x.isVeto && validTotal > 0) ? Math.round((x.adjScore / validTotal) * 1000) / 10 : 0;
+      });
+
+      return { items, paceWarn, vetoed: Array.from(vetoed), q20Picks };
+    }
+
+    if (typeof window !== "undefined") {
+      const state = { idx: 0, answers: {}, autoTimer: null };
+      const el = {
+        topbar: document.getElementById("topbar"),
+        stepCounter: document.getElementById("stepCounter"),
+        progressTrack: document.getElementById("progressTrack"),
+        progressFill: document.getElementById("progressFill"),
+        viewIntro: document.getElementById("viewIntro"),
+        viewQuiz: document.getElementById("viewQuiz"),
+        viewResult: document.getElementById("viewResult"),
+        qTypeBadge: document.getElementById("qTypeBadge"),
+        qStem: document.getElementById("qStem"),
+        qHint: document.getElementById("qHint"),
+        optionsBox: document.getElementById("optionsBox"),
+        btnStart: document.getElementById("btnStart"),
+        btnPrev: document.getElementById("btnPrev"),
+        btnNext: document.getElementById("btnNext"),
+        heroWrap: document.getElementById("heroWrap"),
+        noticeWrap: document.getElementById("noticeWrap"),
+        rankList: document.getElementById("rankList"),
+        btnCopy: document.getElementById("btnCopy"),
+        btnRestart: document.getElementById("btnRestart"),
+        copyFeedback: document.getElementById("copyFeedback"),
+      };
+
+      let lastCopyText = "";
+
+      function showView(name) {
+        [el.viewIntro, el.viewQuiz, el.viewResult].forEach(v => v.classList.remove("active"));
+        if (name === "intro") {
+          el.viewIntro.classList.add("active");
+          el.topbar.style.display = "none";
+          el.progressTrack.style.display = "none";
+        } else if (name === "quiz") {
+          el.viewQuiz.classList.add("active");
+          el.topbar.style.display = "flex";
+          el.progressTrack.style.display = "block";
+        } else {
+          el.viewResult.classList.add("active");
+          el.topbar.style.display = "flex";
+          el.progressTrack.style.display = "block";
+          el.stepCounter.textContent = "已完成";
+          el.progressFill.style.width = "100%";
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderQuestion() {
+        const total = QUIZ_DATA.questions.length;
+        const q = QUIZ_DATA.questions[state.idx];
+        const numStr = String(state.idx + 1).padStart(2, "0");
+        el.stepCounter.textContent = `${numStr} / ${total}`;
+        el.progressFill.style.width = `${((state.idx + 1) / total) * 100}%`;
+
+        if (q.type === "single") {
+          el.qTypeBadge.textContent = "单选题";
+          el.qHint.style.display = "none";
+        } else if (q.type === "multi") {
+          const picked = state.answers[q.id] || [];
+          el.qTypeBadge.textContent = `多选题（最多选 ${q.maxPick} 项）`;
+          el.qHint.style.display = "block";
+          el.qHint.textContent = `已选 ${picked.length} / ${q.maxPick} 项`;
+        } else {
+          el.qTypeBadge.textContent = "避雷排查（可多选）";
+          el.qHint.style.display = "block";
+          el.qHint.textContent = "按你的真实接受度勾选，如无明显雷点请选最后一项。";
+        }
+
+        el.qStem.textContent = q.stem;
+        el.optionsBox.innerHTML = "";
+
+        const currentVal = state.answers[q.id];
+        const pickedArr = Array.isArray(currentVal) ? currentVal : [];
+        const reachedMax = q.type === "multi" && pickedArr.length >= q.maxPick;
+
+        for (const opt of q.options) {
+          const isSelected = q.type === "single" ? currentVal === opt.key : pickedArr.includes(opt.key);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn" + (isSelected ? " selected" : "");
+          btn.setAttribute("aria-pressed", String(isSelected));
+          if (reachedMax && !isSelected) btn.disabled = true;
+
+          const keySpan = document.createElement("span");
+          keySpan.className = "opt-key";
+          keySpan.textContent = opt.key;
+
+          const txtSpan = document.createElement("span");
+          txtSpan.className = "opt-text";
+          txtSpan.textContent = opt.text;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(txtSpan);
+          btn.addEventListener("click", () => handleSelect(q, opt));
+          el.optionsBox.appendChild(btn);
+        }
+
+        el.btnPrev.style.visibility = state.idx === 0 ? "hidden" : "visible";
+        const isLast = state.idx === total - 1;
+        el.btnNext.textContent = isLast ? "查看匹配结果" : "下一题";
+
+        if (q.type === "single") {
+          el.btnNext.disabled = !currentVal;
+        } else {
+          el.btnNext.disabled = pickedArr.length === 0;
+        }
+      }
+
+      function handleSelect(q, opt) {
+        if (state.autoTimer) {
+          clearTimeout(state.autoTimer);
+          state.autoTimer = null;
+        }
+        if (q.type === "single") {
+          state.answers[q.id] = opt.key;
+          renderQuestion();
+          if (state.idx < QUIZ_DATA.questions.length - 1) {
+            state.autoTimer = setTimeout(() => {
+              state.idx += 1;
+              renderQuestion();
+            }, 220);
+          }
+        } else if (q.type === "multi") {
+          const list = new Set(state.answers[q.id] || []);
+          if (list.has(opt.key)) {
+            list.delete(opt.key);
+          } else if (list.size < q.maxPick) {
+            list.add(opt.key);
+          }
+          state.answers[q.id] = Array.from(list);
+          renderQuestion();
+        } else {
+          const list = new Set(state.answers[q.id] || []);
+          const clearKey = q.options.find(o => o.r && o.r.clearAll)?.key;
+          if (opt.key === clearKey) {
+            if (list.has(clearKey)) list.delete(clearKey);
+            else { list.clear(); list.add(clearKey); }
+          } else {
+            if (clearKey) list.delete(clearKey);
+            if (list.has(opt.key)) list.delete(opt.key);
+            else list.add(opt.key);
+          }
+          state.answers[q.id] = Array.from(list);
+          renderQuestion();
+        }
+      }
+
+      function renderResult() {
+        const res = computeResults(state.answers);
+        const top = res.items.find(x => !x.isVeto) || res.items[0];
+        const runner = res.items.filter(x => !x.isVeto)[1];
+
+        el.heroWrap.innerHTML = "";
+        if (top && !top.isVeto) {
+          const hero = document.createElement("div");
+          hero.className = "hero-result";
+          hero.innerHTML = `
+            <div class="hero-head">
+              <div class="hero-role">${top.role}</div>
+              <div class="hero-score-wrap">
+                <div class="hero-pct">${top.displayPct}%</div>
+                <div class="hero-raw">权重实测 ${top.adjScore}%</div>
+              </div>
+            </div>
+            <div class="tag-row">
+              ${top.profile.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+            </div>
+            <p class="hero-brief">${top.profile.brief}</p>
+          `;
+          el.heroWrap.appendChild(hero);
+        }
+
+        el.noticeWrap.innerHTML = "";
+        const notices = [];
+        if (res.paceWarn) {
+          notices.push("节奏提醒：《一道亻门》属于偏慢热的现代生活流情感本，建议上车前与主持人确认体验预期。");
+        }
+        if (runner && top && !top.isVeto && (top.adjScore - runner.adjScore) <= 8) {
+          notices.push(`备选提示：你与「${runner.role}」（${runner.displayPct}%）的契合度同样接近，如整车撞席也可顺畅调剂。`);
+        }
+        if (notices.length) {
+          const box = document.createElement("div");
+          box.className = "notice";
+          box.textContent = notices.join(" ");
+          el.noticeWrap.appendChild(box);
+        }
+
+        el.rankList.innerHTML = "";
+        res.items.forEach((item, i) => {
+          const row = document.createElement("div");
+          row.className = "rank-item" + (i === 0 && !item.isVeto ? " is-top" : "") + (item.isVeto ? " is-veto" : "");
+
+          let badgeHtml = "";
+          if (item.isVeto) {
+            badgeHtml = `<span class="status-chip veto">已按避雷排除</span>`;
+          } else if (item.hasPenalty) {
+            badgeHtml = `<span class="status-chip">已按避雷降权</span>`;
+          }
+
+          const valHtml = item.isVeto
+            ? `<span class="rank-val">避开</span>`
+            : `<span class="rank-val">${item.displayPct}%<span class="rank-subval">实测 ${item.adjScore}%</span></span>`;
+
+          const barWidth = item.isVeto ? 0 : Math.max(8, item.displayPct);
+
+          row.innerHTML = `
+            <div class="rank-top">
+              <div class="rank-left">
+                <span class="rank-num">${i + 1}</span>
+                <span class="rank-name">${item.role}</span>
+                ${badgeHtml}
+              </div>
+              ${valHtml}
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${barWidth}%"></div>
+            </div>
+          `;
+          el.rankList.appendChild(row);
+        });
+
+        const lines = [
+          "《一道亻门》角色心测结果",
+          top && !top.isVeto ? `主推角色：${top.role}（匹配度 ${top.displayPct}% / 权重实测 ${top.adjScore}%）` : "主推角色：建议与主持人现场沟通",
+          "六席排行：" + res.items.map(x => x.isVeto ? `${x.role}[避雷排除]` : `${x.role} ${x.displayPct}%(实测${x.adjScore}%)`).join("，"),
+        ];
+        if (res.q20Picks.length && !res.q20Picks.includes("J")) {
+          lines.push("避雷勾选：第20题 " + res.q20Picks.slice().sort().join("/"));
+        }
+        if (res.paceWarn) {
+          lines.push("节奏提示：已勾选不太偏好慢节奏生活流");
+        }
+        lastCopyText = lines.join("\n");
+        el.copyFeedback.textContent = "";
+        showView("result");
+      }
+
+      el.btnStart.addEventListener("click", () => {
+        state.idx = 0;
+        showView("quiz");
+        renderQuestion();
+      });
+
+      el.btnPrev.addEventListener("click", () => {
+        if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+        if (state.idx > 0) {
+          state.idx -= 1;
+          renderQuestion();
+        }
+      });
+
+      el.btnNext.addEventListener("click", () => {
+        if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+        if (state.idx < QUIZ_DATA.questions.length - 1) {
+          state.idx += 1;
+          renderQuestion();
+        } else {
+          renderResult();
+        }
+      });
+
+      el.btnCopy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(lastCopyText);
+          el.copyFeedback.textContent = "已复制到剪贴板，可直接粘贴发给主持人";
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = lastCopyText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          el.copyFeedback.textContent = "已复制到剪贴板，可直接粘贴发给主持人";
+        }
+      });
+
+      el.btnRestart.addEventListener("click", () => {
+        state.idx = 0;
+        state.answers = {};
+        showView("intro");
+      });
+    }
+
+    if (typeof module !== "undefined" && module.exports) {
+      module.exports = { QUIZ_DATA, computeResults };
+    }
+  </script>
+</body>
+</html>
