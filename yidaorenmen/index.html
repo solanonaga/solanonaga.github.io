@@ -516,14 +516,14 @@
     <section class="card view active" id="viewIntro" aria-label="测试说明">
       <span class="eyebrow">角色契合度测试</span>
       <h1>《一道亻门》</h1>
-      <p class="subtitle">凭第一直觉完成 21 道意象、选择与偏好题，生成六位角色的加权百分比匹配结果。</p>
+      <p class="subtitle">凭第一直觉完成 21 道意象、选择与偏好题，测出你与六位角色的契合度。</p>
       <div class="meta-row">
         <span class="pill">6 人现代生活流</span>
         <span class="pill">全席不分男女</span>
         <span class="pill">共 21 题 / 约 3 分钟</span>
       </div>
       <div class="tips-box">
-        填写说明：全程无剧透，题目没有标准答案，也无需揣测角色倾向。按你平时最自然的反应作答，最后可直接复制匹配百分比发给主持人排本。
+        填写说明：全程无剧透，题目没有标准答案，也无需揣测角色倾向。按你平时最自然的反应作答，完成后可直接复制结果发给主持人分本。
       </div>
       <button type="button" class="btn btn-primary btn-full" id="btnStart">开始测试</button>
     </section>
@@ -807,7 +807,6 @@
               <div class="hero-role">${top.role}</div>
               <div class="hero-score-wrap">
                 <div class="hero-pct">${top.displayPct}%</div>
-                <div class="hero-raw">权重分 ${top.adjScore} / 100</div>
               </div>
             </div>
             <div class="tag-row">
@@ -847,7 +846,7 @@
 
           const valHtml = item.isVeto
             ? `<span class="rank-val">避开</span>`
-            : `<span class="rank-val">${item.displayPct}%<span class="rank-subval">权重 ${item.adjScore}</span></span>`;
+            : `<span class="rank-val">${item.displayPct}%</span>`;
 
           const barWidth = item.isVeto ? 0 : Math.max(4, item.displayPct);
 
@@ -869,8 +868,8 @@
 
         const lines = [
           "《一道亻门》角色心测结果",
-          top && !top.isVeto ? `主推角色：${top.role}（契合度 ${top.displayPct}% / 权重分 ${top.adjScore}）` : "主推角色：建议与主持人现场沟通",
-          "六席排行：" + res.items.map(x => x.isVeto ? `${x.role}[避雷排除]` : `${x.role} ${x.displayPct}%(权重${x.adjScore})`).join("，"),
+          top && !top.isVeto ? `主推角色：${top.role}（${top.displayPct}%）` : "主推角色：建议与主持人现场沟通",
+          "六席契合度：" + res.items.map(x => x.isVeto ? `${x.role}[避雷排除]` : `${x.role} ${x.displayPct}%`).join("，"),
         ];
         if (res.q20Picks.length && !res.q20Picks.includes("J")) {
           lines.push("避雷勾选：第21题 " + res.q20Picks.slice().sort().join("/"));
